@@ -112,7 +112,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
         <a class="btn" href="https://github.com/sanjumis123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>GitHub</a>
         <button class="btn" type="button" data-copy="sanjumbraich8@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Copy email</span></button>
       </div>
-      <p class="focus">Aerospace · Automotive · Innovation</p>
+      <p class="focus">Robotics · Aerospace</p>
     </div>
 
     <figure class="stage reveal" style="margin:0" id="heroStage">
@@ -154,11 +154,13 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 /* feature card */
 .feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;text-align:left;padding:0;width:100%;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
 .feature:hover,.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(38,38,42,.05),0 18px 44px rgba(38,38,42,.1);border-color:#e0d3d4}
-.feature .media{position:relative;min-height:340px;background:#efebe6;overflow:hidden}
-.feature .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .6s}
-.feature .media img+img{opacity:0}
-.feature:hover .media img{transform:scale(1.03)}
-.feature:hover .media img+img{opacity:1}
+.feature .media{position:relative;min-height:380px;background:#efebe6;overflow:hidden}
+.fill{position:absolute;inset:-24px;width:calc(100% + 48px)!important;height:calc(100% + 48px)!important;object-fit:cover;filter:blur(22px) saturate(1.1);opacity:.55;transform:scale(1.05)}
+.feature .media .fit{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform 1.2s var(--ease),opacity .6s}
+.feature .media .fit.b{opacity:0}
+.feature:hover .media .fit{transform:scale(1.02)}
+.feature:hover .media .fit.b{opacity:1}
+.feature:hover .media .fit.a{opacity:0}
 .feature .body{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
 .feature h3{font-size:clamp(26px,3vw,34px);font-weight:800}
@@ -170,9 +172,9 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 /* grid cards */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;text-align:left;padding:0;width:100%;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
-.card .media{aspect-ratio:16/10;background:#efebe6;overflow:hidden}
-.card .media img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transition:transform 1.2s var(--ease)}
-.card:hover .media img{transform:scale(1.04)}
+.card .media{position:relative;aspect-ratio:16/10;background:#efebe6;overflow:hidden}
+.card .media .fit{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform 1.2s var(--ease)}
+.card:hover .media .fit{transform:scale(1.03)}
 .card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-size:22px;font-weight:800}
 .card p{margin:0;color:var(--soft);font-size:15px}
@@ -343,15 +345,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .vid.short{width:clamp(200px,40vw,260px);aspect-ratio:9/16}
 .vid.wide{width:min(100%,640px);aspect-ratio:16/9}
 .vids.one .vid.wide{width:100%}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#1f1e22 center/cover no-repeat;display:grid;place-items:center}
-.vid button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:transform .8s var(--ease),opacity .3s}
-.vid button:hover img{transform:scale(1.04);opacity:1}
-.play{position:relative;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
-.vid button:hover .play{transform:scale(1.08)}
-.play svg{width:24px;height:24px;margin-left:3px;color:var(--rose-d)}
+.vid{margin:0;cursor:pointer}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1f1e22}
+.vstate{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transform:scale(.85);transition:opacity .3s,transform .3s var(--ease);pointer-events:none}
+.vstate svg{width:22px;height:22px;margin-left:3px;color:var(--rose-d)}
+.vid.paused .vstate{opacity:1;transform:none}
 .vlab{position:absolute;left:10px;bottom:10px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.45);padding:4px 9px;border-radius:999px}
-.vlink{display:inline-block;margin-top:8px;font-size:14px}
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gal button{flex:none;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0;background:#efebe6;cursor:zoom-in;height:clamp(200px,34vw,300px)}
 .gal img{height:100%;width:auto;max-width:none;transition:transform .8s var(--ease)}
@@ -409,7 +408,7 @@ const P=[
  what:'A four-prong gripper developed for ExoArm, a wearable backpack toy with a controllable over-the-shoulder arm for children aged 8 to 12. My part was the gripper.',
  highlights:['Designed a four-prong gripper in SolidWorks, using screw pivots and a cross linkage to move fingers together.','Scaled a cardboard proof-of-concept into a 3D-printed assembly with rubber grips, increasing lift from 13.4 g to 50 g (~4x increase)','Reduced flex under load by adding 2 mm gussets at high-stress areas and thickening the stem.'],
  model:true,
- videos:[['bRzJtvc0olw',1],['U48sl7kUBEo',1],['t9LL3GHSPw0',1],['E3LbgJs6d9c',1]],
+ videos:[['exo-1-cardboard',1,'Cardboard proof of concept'],['exo-2-cad',1,'Gripper assembly in SolidWorks'],['exo-3-printed',1,'3D-printed gripper'],['exo-4-test',1,'Testing the printed gripper']],
  photos:[['exo-print-closed','3D-printed gripper, closed'],['exo-print-open','3D-printed gripper, open'],['exo-cad','Gripper assembly in SolidWorks'],['exo-cardboard','Cardboard proof of concept'],['exo-backpack','ExoArm worn as a backpack']],
  why:'The toy needed to pick up and put down light objects, with a minimum lift of 50 g.',
  how:['<b>Proof of concept:</b> Built a cardboard model with an elastic return and a range stop, then linked the arms to move together. It lifted a 13.4 g servo.','<b>Design decision:</b> Scaled up this linkage instead of designing a geared version, since time was limited and I was new to gear design.','<b>Mechanism:</b> Used screw pivots and a four-way cross so all four fingers move together.','<b>Sizing:</b> Chose 7.5 mm wide fingers to balance fit on the base against material around the pivot holes.','<b>Iteration:</b> Repositioned features after a failed first print, then added 2 mm gussets and thickened the stem to reduce flex.'],
@@ -430,7 +429,7 @@ const P=[
 {id:'rc-plane',title:'RC Plane',kind:'Personal Engineering Project',dates:'August 2025',
  tags:['Systems integration','Electronics','Foamboard fabrication'],cover:'rc-plane',
  what:'Designed and built a powered foamboard RC plane based on an F-16-style airframe, integrating a motor, ESC, propeller, servos, receiver, battery, control surfaces (ailerons and elevator), and landing gear- a full systems integration project combining aerodynamics, electronics, and fabrication.',
- videos:[['IMhZ88Gqz1k',0],['xsvmuQc714s',0]],
+ videos:[['rc-1-launch',0,'Hand launch'],['rc-2-taxi',0,'Taxiing under its own power']],
  photos:[['rc-plane','Assembled F-16-style foamboard airframe'],['rc-electronics','Electronics and control linkages'],['rc-build','Building the airframe']],
  why:'Wanted to build a complete working RC aircraft under a strict budget (~$180-250) to learn how real engineering decisions- aerodynamics, structural design, electronics, weight - interact and constrain each other in a finished system, rather than in isolation.',
  how:['<b>Design &amp; sizing:</b> Based the build on the NerdNic F-16-style frame for its aerodynamic profile; selected a 26-inch wingspan by calculating the balance between lift, stability, and compatibility with the chosen motor/ESC/battery/propeller setup, targeting a 300-400g aircraft','<b>Fabrication process:</b> Original tracing-and-recutting method compounded measurement errors; switched to pinning templates directly to the foamboard and cutting with a ruler for precision; used Inkscape to rescale and rearrange oversized blueprint sections to fit printer and material limits without losing structural integrity','<b>Electronics integration:</b> Incompatible connectors forced soldering (with no prior experience); after the motor kept intermittently stopping, systematically isolated the cause through recalibration, motor checks, and inspection, and traced it to the motor bolts being screwed on too tightly','<b>Propeller direction fix:</b> Discovered thrust was pushing the wrong direction only during ground testing; rather than accept the failure, desoldered and reconfigured the motor wiring, protecting the mounted foam structure during the rework','<b>Control surface tuning:</b> Iterated on aileron and elevator sizing using the plane\'s dimensions and estimated weight; corrected servo orientation after discovering both ailerons were moving in the same direction instead of opposite (inverted the channel mapping)','<b>Weight and balance management:</b> Diagnosed persistent nose-heaviness through iterative CG testing; identified excess glue and taping as a recurring source of unplanned weight gain and corrected reinforcement methods later in the build',"<b>Structural reinforcement:</b> Sanded rough cuts, reinforced joints with hot glue and packing tape, and planned (but didn't fully implement) skewer-based wing reinforcement"],
@@ -441,7 +440,7 @@ const P=[
  tags:['Pressure systems','Prototyping','Iterative testing'],cover:'rocket-launcher',pos:'50% 40%',
  what:'Designed and prototyped an air-powered rocket launcher that used compressed air to launch projectiles in a controlled, repeatable way, with no combustion or chemicals involved.',
  highlights:['Improved flight stability by refining weight distribution and adding stabilizing fins, increasing range from ~2 m to ~10 m (5x increase).','Resolved air leakage in the pressure chamber with precision cuts and improved fittings, increasing launch range from ~10 m to ~30 m (3x increase).','Integrated a tire valve, bike pump, and pressure gauge for repeatable pressurization and consistent testing.'],
- videos:[['JR5sLm6AMAI',1]],
+ videos:[['rocket-launch',1,'Launch test']],
  photos:[['rocket-launcher','Launcher with pressure gauge and strap'],['rocket-projectile','Finned projectile'],['rocket-sketch','Design sketch and materials list']],
  why:'Wanted to demonstrate pressure systems, fluid dynamics, and projectile motion through a simple but effective mechanical system, with the specific goal of achieving consistent, precise launches rather than just raw power.',
  how:['Researched projectile motion and pressure containment principles to inform barrel length, rocket body length, and air chamber sizing, selecting dimensions based on established air-cannon design ratios.','Sketched and dimensioned the full launcher assembly and projectile, developing a materials list and identifying key design risks (air supply capacity, seal integrity) before fabrication.','<b>Sealing issues:</b> the chamber initially leaked, reducing launch force; fixed by reinforcing the seal with precision cuts and improved fittings<b>, increasing range from ~10 m to ~30 m</b>','Rescoped the project to focus on optimizing the launcher and projectile over secondary features (confetti-spring mechanism).','<b>Loading problem:</b> had no efficient way to fill the chamber, solved by integrating a tire valve with a bike pump for fast, controlled compressed-air loading','<b>No pressure feedback:</b> added a pressure gauge so pressure could be measured and controlled rather than guessed','<b>Unstable projectile flight:</b> adjusted weight distribution and added fins to stabilize the projectile mid-flight<b>, increasing range from ~2 m to ~10 m</b>','<b>Structural/ergonomic refinement:</b> added a metal rod brace and a strap for more stable, ergonomic handling during use','Tested multiple versions across different pressure levels, isolating variables (seal quality, projectile design, chamber pressure) to compare range and consistency, and used those trials to refine the chamber and nozzle setup'],
@@ -466,20 +465,21 @@ const meta=p=>`<div class="meta"><span class="pill rose">${p.team?'Team':'Person
 const tags=p=>`<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
 const ex=P[0];
 $('#teamList').innerHTML=`<button class="feature reveal" type="button" data-open="${ex.id}">
-  <div class="media"><img src="${IMG(ex.cover)}" alt="3D-printed ExoArm Gripper" loading="lazy"><img src="${IMG(ex.cover2)}" alt="" loading="lazy"></div>
+  <div class="media"><img class="fill" src="${IMG(ex.cover)}" alt="" aria-hidden="true" loading="lazy"><img class="fit a" src="${IMG(ex.cover)}" alt="3D-printed ExoArm Gripper" loading="lazy"><img class="fit b" src="${IMG(ex.cover2)}" alt="" loading="lazy"></div>
   <div class="body">${meta(ex)}<h3>${esc(ex.title)}</h3><ul>${ex.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>${tags(ex)}<span class="more">View project <i>→</i></span></div></button>`;
 $('#personalList').innerHTML=P.slice(1).map(p=>`<button class="card reveal" type="button" data-open="${p.id}">
-  <div class="media"><img src="${IMG(p.cover)}" alt="${esc(p.title)}" loading="lazy" style="--pos:${p.pos||'50% 50%'}"></div>
+  <div class="media"><img class="fill" src="${IMG(p.cover)}" alt="" aria-hidden="true" loading="lazy"><img class="fit" src="${IMG(p.cover)}" alt="${esc(p.title)}" loading="lazy"></div>
   <div class="body">${meta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.what)}</p>${tags(p)}<span class="more">View project <i>→</i></span></div></button>`).join('');
 
 /* ---------- Project sheet ---------- */
 const sheet=$('#sheet'),body=$('#pBody'),scroller=$('#pScroll');
 let cur=-1,lastFocus=null;
+const vio=new IntersectionObserver(es=>es.forEach(en=>{const f=en.target,v=f.querySelector('video');if(!v)return;if(en.isIntersecting&&f.dataset.user!=='paused'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.play().catch(()=>{})}else v.pause();f.classList.toggle('paused',v.paused||!en.isIntersecting)}),{root:null,threshold:.5});
 const playSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 function vidHTML(list){
   if(!list||!list.length) return '';
-  const shorts=list[0][1];
-  return `<section><div class="mtitle">Videos <small>${shorts?'Swipe for more':''}</small></div><div class="vids ${list.length===1&&!shorts?'one':''}">${list.map(([id,s],i)=>`<div class="vid ${s?'short':'wide'}"><button type="button" data-yt="${id}" data-short="${s}" aria-label="Play video ${i+1}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">${playSvg}</span><span class="vlab">Video ${i+1}</span></button></div>`).join('')}</div></section>`;
+  const V=n=>'assets/video/'+n;
+  return `<section><div class="mtitle">Videos <small>${list.length>2?'Swipe for more · tap to pause':'Tap to pause'}</small></div><div class="vids ${list.length===1&&!list[0][1]?'one':''}">${list.map(([n,s,c])=>`<figure class="vid ${s?'short':'wide'}"><video muted loop playsinline preload="metadata" poster="${V(n)}.jpg" aria-label="${esc(c)}"><source src="${V(n)}.mp4" type="video/mp4"></video><span class="vstate" aria-hidden="true">${playSvg}</span><figcaption class="vlab">${esc(c)}</figcaption></figure>`).join('')}</div></section>`;
 }
 function render(i){
   const p=P[i];
@@ -500,6 +500,7 @@ function render(i){
   $('#pBarTitle').textContent=p.title;
   scroller.scrollTop=0;
   if(p.model) setupGripper($('#pModel'),$('#pSlider'),$('#pToggle'),false);
+  body.querySelectorAll('.vid').forEach(f=>vio.observe(f));
 }
 function open(i,push=true){
   if(i<0) return;
@@ -525,7 +526,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]'); if(a&&idx(a.getAttribute('href'))>=0){e.preventDefault();open(idx(a.getAttribute('href')));return}
   if(e.target.closest('[data-close]')){close();return}
   const g=e.target.closest('[data-go]'); if(g){open(+g.dataset.go);return}
-  const y=e.target.closest('[data-yt]'); if(y){const s=y.dataset.short==='1';const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;f.title=s?'YouTube Short':'YouTube video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';y.replaceWith(f);return}
+  const vf=e.target.closest('.vid'); if(vf){const v=vf.querySelector('video');if(v.paused){v.play().catch(()=>{});vf.dataset.user='';}else{v.pause();vf.dataset.user='paused'}vf.classList.toggle('paused',v.paused);return}
   const b=e.target.closest('[data-lb]'); if(b){lbOpen(+b.dataset.lb);return}
   const c=e.target.closest('[data-copy]'); if(c){copy(c.dataset.copy,c);return}
 });
